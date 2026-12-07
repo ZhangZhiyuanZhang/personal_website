@@ -44,12 +44,14 @@
       <section id="research">
         <h2>Research</h2>
         <p>
-          I develop learning algorithms that help robots manipulate objects reliably in the physical world. My research focuses on three areas:
+          My research asks how robots can learn to manipulate objects reliably when their geometry, pose, or contact conditions change.
+          I develop representations and learning algorithms that connect what a robot sees and feels to how it acts, and I evaluate them
+          on real manipulation tasks such as insertion and assembly.
         </p>
         <ol class="research-areas">
-          <li><strong>Geometric robot learning and equivariant representations.</strong> I design 3D representations that help manipulation policies generalize across changes in object pose.</li>
-          <li><strong>Tactile sensing and vision&ndash;touch learning.</strong> I study how robots use vision and touch to perceive contact and adapt their actions during contact-rich manipulation.</li>
-          <li><strong>World models and agentic robotics.</strong> I study how robots can predict the outcomes of their actions and plan accordingly. I&rsquo;m also exploring how agents can use sensory feedback to decide when to replan and how to recover from failures.</li>
+          <li><strong>3D geometry and equivariant robot learning.</strong> I use point clouds and canonical 3D representations to build policies whose actions transform consistently with changes in object pose. This helps a robot reuse a learned skill when the same object is placed in a new position or orientation.</li>
+          <li><strong>Tactile sensing and vision&ndash;touch learning.</strong> I study how robots can use touch to infer what happens during physical contact, especially when the gripper or object blocks the camera&rsquo;s view. My work explores learning from tactile sensor measurements, predicting tactile representations from vision, and displaying tactile signals on the gripper so a camera-based policy can use them directly.</li>
+          <li><strong>World models and agentic robotics.</strong> I study how observation choices, including camera views, 3D point clouds, and touch, affect what learned world models can predict and how well robots can plan with them. I&rsquo;m also exploring how robot agents can use unexpected sensory feedback to decide when to replan or try a recovery action.</li>
         </ol>
       </section>
 
@@ -94,12 +96,7 @@
               <a href="https://github.com/ZhangZhiyuanZhang/SeeingTouch">code</a>
             </div>
             <p class="desc">
-              SeeingTouch displays tactile signals as visible light on a robot gripper, so a camera-based policy can use contact information during manipulation without a separate tactile input at deployment.
-              Signals from different tactile sensors are mapped to a shared contact representation and rendered on a gripper-mounted RGB LED matrix, letting the same vision policy run with tactile sensors it never saw in training.
-              SeeingTouch-WAM adds a training-only latent world model whose predictions of future observations are aligned with tactile representations; it is discarded at deployment, so the deployed policy is unchanged.
-            </p>
-            <p class="desc">
-              Across 1,400 real-world trials, training-time predictive learning raises average success on six contact-rich tasks to 68.3%, versus 49.2% for the strongest pretrained tactile-encoder baseline, with a 14.9M-parameter policy (vs. 102.6M).
+              SeeingTouch renders tactile signals on a gripper-mounted LED array, allowing a camera-based policy to use contact feedback during manipulation.
             </p>
           </div>
         </article>
