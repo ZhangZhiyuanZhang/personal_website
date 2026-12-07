@@ -251,8 +251,6 @@ a:hover .papertitle { color: var(--link-hover); }
 
 .venue em { font-style: italic; }
 
-.venue .status { font-weight: 700; }
-
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -310,32 +308,8 @@ a:hover .papertitle { color: var(--link-hover); }
   white-space: nowrap;
 }
 
-/* Featured project: full-width media on top */
-.featured {
-  padding: 22px;
-  margin-bottom: 8px;
-  border: 1px solid var(--rule);
-  border-radius: 16px;
-  background: #fbfbfc;
-}
-
-.featured .thumb {
-  aspect-ratio: 1280 / 642;
-  background: #0b0d10;
-  margin-bottom: 18px;
-}
-
-.featured .papertitle { font-size: 20px; }
-
-.featured-label {
-  display: inline-block;
-  margin-bottom: 8px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
+.research-areas { margin: 0; padding-left: 22px; }
+.research-areas li { margin-bottom: 8px; }
 
 /* ---------- Bibtex popup ---------- */
 .bibtex {
@@ -389,9 +363,6 @@ a:hover .papertitle { color: var(--link-hover); }
     grid-template-columns: 1fr;
     gap: 12px;
   }
-
-  .featured { padding: 14px; }
-  .featured .papertitle { font-size: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

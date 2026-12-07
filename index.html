@@ -44,11 +44,13 @@
       <section id="research">
         <h2>Research</h2>
         <p>
-          I develop learning algorithms that help robots manipulate objects reliably in the physical world.
-          My research spans geometric and equivariant representations, vision and touch for contact-rich manipulation,
-          and world models for prediction and planning. I'm also exploring agentic robotics: how robot agents can reason
-          over sensory feedback, decide when to replan, and recover from failures during execution.
+          I develop learning algorithms that help robots manipulate objects reliably in the physical world. My research focuses on three areas:
         </p>
+        <ol class="research-areas">
+          <li><strong>Geometric robot learning and equivariant representations.</strong> I design 3D representations that help manipulation policies generalize across changes in object pose.</li>
+          <li><strong>Tactile sensing and vision&ndash;touch learning.</strong> I study how robots use vision and touch to perceive contact and adapt their actions during contact-rich manipulation.</li>
+          <li><strong>World models and agentic robotics.</strong> I study how robots can predict the outcomes of their actions and plan accordingly. I&rsquo;m also exploring how agents can use sensory feedback to decide when to replan and how to recover from failures.</li>
+        </ol>
       </section>
 
       <!-- ===================== News ===================== -->
@@ -56,7 +58,6 @@
         <h2>News</h2>
         <div class="news">
           <ul>
-            <li>[Dec. 2026] SeeingTouch is now on <a href="https://arxiv.org/abs/2612.06044">arXiv</a>.</li>
             <li>[Sep. 2026] I was honored to receive the Dr. W. Dale &amp; Mrs. Jeanne Compton Fellowship (2026&ndash;2027) 🎉</li>
             <li>[Aug. 2026] I was selected as one of three Purdue University nominees for the Apple Scholars in AI/ML Fellowship 🎉</li>
             <li>[Jun. 2026] ManiFeel received the Best Paper Award at the CVPR 2026 Workshop on Sense of Space (SOS) 🎉</li>
@@ -73,35 +74,34 @@
         <h2>Publications</h2>
         <p class="note">* indicates equal contribution.</p>
 
-        <!-- Featured: SeeingTouch -->
-        <article class="featured" id="seeingtouch">
+        <!-- SeeingTouch -->
+        <article class="pub" id="seeingtouch">
           <div class="thumb">
-            <video class="autoplay-video" muted loop playsinline preload="none"
-                   poster="images/SeeingTouch_poster.jpg"
-                   aria-label="SeeingTouch: a robot gripper displays tactile signals on an LED matrix seen by the robot's cameras">
+            <video class="autoplay-video" muted loop playsinline preload="none" poster="images/SeeingTouch_poster.jpg" aria-label="SeeingTouch: a robot gripper displays tactile signals on an LED matrix seen by the robot's cameras">
               <source src="images/SeeingTouch_web.mp4" type="video/mp4">
             </video>
           </div>
-          <span class="featured-label">Featured project</span>
-          <a href="https://seeingtouch.github.io/"><span class="papertitle">SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation</span></a>
-          <p class="authors">
-            <strong>Zhiyuan Zhang</strong>, Md Rakibul Islam Prince, Katherine Pesetski, Davood Soleymanzadeh, Bihao Zhang, Jiuzhou Lei, Yicong Wang, Parth Yadav, Adyaa Khera, Cyrus Chan, Beiwen Li, Xiao Liang, Minghui Zheng, Yu She
-          </p>
-          <p class="venue"><em>arXiv preprint</em>, 2026</p>
-          <div class="links">
-            <a href="https://seeingtouch.github.io/">website</a>
-            <a href="https://arxiv.org/abs/2612.06044">arXiv</a>
-            <a href="https://drive.google.com/file/d/1YeFCCDzNoKgERpm5EkdrldR-uEc0rcor/view?usp=drive_link">video</a>
-            <a href="https://github.com/ZhangZhiyuanZhang/SeeingTouch">code</a>
+          <div>
+            <a href="https://seeingtouch.github.io/"><span class="papertitle">SeeingTouch: Grounding Touch in Vision for Contact-Rich Manipulation</span></a>
+            <p class="authors">
+              <strong>Zhiyuan Zhang</strong>, Md Rakibul Islam Prince, Katherine Pesetski, Davood Soleymanzadeh, Bihao Zhang, Jiuzhou Lei, Yicong Wang, Parth Yadav, Adyaa Khera, Cyrus Chan, Beiwen Li, Xiao Liang, Minghui Zheng, Yu She
+            </p>
+            <p class="venue"><em>arXiv preprint</em>, 2026</p>
+            <div class="links">
+              <a href="https://seeingtouch.github.io/">website</a>
+              <a href="https://arxiv.org/abs/2612.06044">arXiv</a>
+              <a href="https://drive.google.com/file/d/1YeFCCDzNoKgERpm5EkdrldR-uEc0rcor/view?usp=drive_link">video</a>
+              <a href="https://github.com/ZhangZhiyuanZhang/SeeingTouch">code</a>
+            </div>
+            <p class="desc">
+              SeeingTouch displays tactile signals as visible light on a robot gripper, so a camera-based policy can use contact information during manipulation without a separate tactile input at deployment.
+              Signals from different tactile sensors are mapped to a shared contact representation and rendered on a gripper-mounted RGB LED matrix, letting the same vision policy run with tactile sensors it never saw in training.
+              SeeingTouch-WAM adds a training-only latent world model whose predictions of future observations are aligned with tactile representations; it is discarded at deployment, so the deployed policy is unchanged.
+            </p>
+            <p class="desc">
+              Across 1,400 real-world trials, training-time predictive learning raises average success on six contact-rich tasks to 68.3%, versus 49.2% for the strongest pretrained tactile-encoder baseline, with a 14.9M-parameter policy (vs. 102.6M).
+            </p>
           </div>
-          <p class="desc">
-            SeeingTouch displays tactile signals as visible light on a robot gripper, so a camera-based policy can use contact information during manipulation without a separate tactile input at deployment.
-            Signals from different tactile sensors are mapped to a shared contact representation and rendered on a gripper-mounted RGB LED matrix, letting the same vision policy run with tactile sensors it never saw in training.
-            SeeingTouch-WAM adds a training-only latent world model whose predictions of future observations are aligned with tactile representations; it is discarded at deployment, so the deployed policy is unchanged.
-          </p>
-          <p class="desc">
-            Across 1,400 real-world trials, training-time predictive learning raises average success on six contact-rich tasks to 68.3%, versus 49.2% for the strongest pretrained tactile-encoder baseline, with a 14.9M-parameter policy (vs. 102.6M).
-          </p>
         </article>
 
         <!-- TacImag -->
